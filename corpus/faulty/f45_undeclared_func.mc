@@ -1,0 +1,1 @@
+print(sqaure(3));

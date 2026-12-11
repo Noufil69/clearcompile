@@ -1,0 +1,302 @@
+{
+  "f01_semi_decl.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 1
+  },
+  "f02_semi_assign.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 2
+  },
+  "f03_semi_print.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 1
+  },
+  "f04_semi_return.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 2
+  },
+  "f05_semi_in_loop.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 3
+  },
+  "f06_semi_same_line.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 1
+  },
+  "f07_semi_last_line.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 2
+  },
+  "f08_semi_break.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 2
+  },
+  "f09_semi_call.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 4
+  },
+  "f10_semi_compound.mc": {
+    "code": "S002",
+    "class": "syntax",
+    "line": 2
+  },
+  "f11_paren_print.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 1
+  },
+  "f12_paren_if.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 2
+  },
+  "f13_paren_call.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 4
+  },
+  "f14_brace_func.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 1
+  },
+  "f15_brace_if.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 2
+  },
+  "f16_brace_while.mc": {
+    "code": "S003",
+    "class": "syntax",
+    "line": 2
+  },
+  "f17_assign_in_if.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 2
+  },
+  "f18_assign_in_while.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 2
+  },
+  "f19_unknown_type.mc": {
+    "code": "S007",
+    "class": "syntax",
+    "line": 1
+  },
+  "f20_unknown_type_String.mc": {
+    "code": "S007",
+    "class": "syntax",
+    "line": 1
+  },
+  "f21_unknown_type_double.mc": {
+    "code": "S007",
+    "class": "syntax",
+    "line": 1
+  },
+  "f22_stray_close_brace.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 2
+  },
+  "f23_else_without_if.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 2
+  },
+  "f24_missing_paren_if.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 2
+  },
+  "f25_missing_expr.mc": {
+    "code": "S004",
+    "class": "syntax",
+    "line": 1
+  },
+  "f26_missing_operand.mc": {
+    "code": "S004",
+    "class": "syntax",
+    "line": 1
+  },
+  "f27_keyword_as_name.mc": {
+    "code": "S005",
+    "class": "syntax",
+    "line": 1
+  },
+  "f28_digit_name.mc": {
+    "code": "L003",
+    "class": "lexical",
+    "line": 1
+  },
+  "f29_bad_assign_target.mc": {
+    "code": "S006",
+    "class": "syntax",
+    "line": 2
+  },
+  "f30_missing_equals.mc": {
+    "code": "S001",
+    "class": "syntax",
+    "line": 1
+  },
+  "f31_stray_at.mc": {
+    "code": "L001",
+    "class": "lexical",
+    "line": 1
+  },
+  "f32_stray_hash.mc": {
+    "code": "L005",
+    "class": "lexical",
+    "line": 2
+  },
+  "f33_single_quote.mc": {
+    "code": "L004",
+    "class": "lexical",
+    "line": 1
+  },
+  "f34_smart_quotes.mc": {
+    "code": "L001",
+    "class": "lexical",
+    "line": 1
+  },
+  "f35_single_amp.mc": {
+    "code": "L001",
+    "class": "lexical",
+    "line": 2
+  },
+  "f36_unterminated_string.mc": {
+    "code": "L002",
+    "class": "lexical",
+    "line": 1
+  },
+  "f37_bad_number.mc": {
+    "code": "L003",
+    "class": "lexical",
+    "line": 1
+  },
+  "f38_undeclared.mc": {
+    "code": "N001",
+    "class": "name",
+    "line": 1
+  },
+  "f39_typo_var.mc": {
+    "code": "N001",
+    "class": "name",
+    "line": 2
+  },
+  "f40_use_out_of_scope.mc": {
+    "code": "N001",
+    "class": "name",
+    "line": 4
+  },
+  "f41_loop_var_scope.mc": {
+    "code": "N001",
+    "class": "name",
+    "line": 4
+  },
+  "f42_assign_undeclared.mc": {
+    "code": "N001",
+    "class": "name",
+    "line": 1
+  },
+  "f43_redeclare.mc": {
+    "code": "N002",
+    "class": "name",
+    "line": 2
+  },
+  "f44_redeclare_param.mc": {
+    "code": "N002",
+    "class": "name",
+    "line": 2
+  },
+  "f45_undeclared_func.mc": {
+    "code": "N003",
+    "class": "name",
+    "line": 1
+  },
+  "f46_typo_func.mc": {
+    "code": "N003",
+    "class": "name",
+    "line": 4
+  },
+  "f47_str_to_int.mc": {
+    "code": "T001",
+    "class": "type",
+    "line": 1
+  },
+  "f48_quoted_number.mc": {
+    "code": "T001",
+    "class": "type",
+    "line": 1
+  },
+  "f49_float_to_int.mc": {
+    "code": "T001",
+    "class": "type",
+    "line": 1
+  },
+  "f50_int_to_string_assign.mc": {
+    "code": "T001",
+    "class": "type",
+    "line": 2
+  },
+  "f51_string_plus_int.mc": {
+    "code": "T002",
+    "class": "type",
+    "line": 2
+  },
+  "f52_mod_float.mc": {
+    "code": "T002",
+    "class": "type",
+    "line": 2
+  },
+  "f53_not_int.mc": {
+    "code": "T002",
+    "class": "type",
+    "line": 2
+  },
+  "f54_int_condition.mc": {
+    "code": "T003",
+    "class": "type",
+    "line": 2
+  },
+  "f55_return_wrong_type.mc": {
+    "code": "T004",
+    "class": "type",
+    "line": 2
+  },
+  "f56_missing_return.mc": {
+    "code": "T005",
+    "class": "type",
+    "line": 5
+  },
+  "f57_too_few_args.mc": {
+    "code": "F001",
+    "class": "function",
+    "line": 4
+  },
+  "f58_too_many_args.mc": {
+    "code": "F001",
+    "class": "function",
+    "line": 4
+  },
+  "f59_wrong_arg_type.mc": {
+    "code": "F002",
+    "class": "function",
+    "line": 4
+  },
+  "f60_break_outside.mc": {
+    "code": "F005",
+    "class": "function",
+    "line": 2
+  }
+}

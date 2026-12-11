@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearCompile</title>
+  <meta name="description" content="A MiniC compiler whose error messages explain themselves, with every suggested fix checked by recompiling.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">{ }</span>
+      <div>
+        <h1>ClearCompile</h1>
+        <p class="tag">Compiler errors that explain themselves. Every fix is checked by recompiling.</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="llmPill" class="pill">checking…</span>
+      <a class="ghost" href="https://github.com/Noufil69/clearcompile" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel" aria-label="Code editor">
+      <div class="toolbar">
+        <label class="sr" for="exampleSelect">Example</label>
+        <select id="exampleSelect"></select>
+        <div class="spacer"></div>
+        <label class="toggle" title="Use Claude for explanations (falls back to built-in rules)">
+          <input type="checkbox" id="useLlm" checked>
+          <span>AI explanations</span>
+        </label>
+        <button id="fixAllBtn" class="btn secondary" type="button" title="Apply every verified built-in fix">Fix all</button>
+        <button id="compileBtn" class="btn primary" type="button">Compile <kbd>Ctrl ↵</kbd></button>
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-wrap">
+          <div class="marks" id="marks" aria-hidden="true"></div>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="MiniC source code"></textarea>
+        </div>
+      </div>
+      <div class="editor-foot">
+        <span id="cursorPos">Ln 1, Col 1</span>
+        <span>MiniC · <button class="linkish" id="langBtn" type="button">language reference</button></span>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-label="Results">
+      <nav class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="errors" aria-selected="true">Errors <span id="errCount" class="count"></span></button>
+        <button role="tab" class="tab" data-tab="output" aria-selected="false">Output</button>
+        <button role="tab" class="tab" data-tab="tokens" aria-selected="false">Tokens</button>
+        <button role="tab" class="tab" data-tab="ast" aria-selected="false">AST</button>
+        <button role="tab" class="tab" data-tab="how" aria-selected="false">How it works</button>
+      </nav>
+      <div class="tab-body" id="tab-errors" role="tabpanel">
+        <div class="empty">Press <b>Compile</b> to check the program.</div>
+      </div>
+      <div class="tab-body hidden" id="tab-output" role="tabpanel"><div class="empty">Run output appears here when the program compiles.</div></div>
+      <div class="tab-body hidden" id="tab-tokens" role="tabpanel"><div class="empty">Compile to see the lexer's tokens.</div></div>
+      <div class="tab-body hidden" id="tab-ast" role="tabpanel"><div class="empty">Compile to see the parse tree.</div></div>
+      <div class="tab-body hidden" id="tab-how" role="tabpanel">
+        <ol class="steps">
+          <li><b>Lexer</b> splits the code into tokens and records bad characters without stopping.</li>
+          <li><b>Parser</b> builds the syntax tree. Panic-mode recovery lets it report several errors in one pass, and a missing <code>;</code> is reported on the line that needs it, not the next one.</li>
+          <li><b>Semantic checks</b> resolve names and types. Each error becomes a structured <em>error record</em> (code, line, expected, found, facts).</li>
+          <li><b>Explain</b>: Claude gets only the error record and the numbered program, and answers with an explanation and a minimal edit.</li>
+          <li><b>Verify</b>: the edit is applied and the program is recompiled. It is shown only if the target error is gone, nothing new broke, it stayed near the error, and it didn't just delete the code. One retry is allowed with the rejection reason; otherwise built-in rules take over.</li>
+        </ol>
+        <p class="muted small">Built by Abdul Rauf, Maaz Siddique and Noufil Naveed · Compiler Construction, Iqra University.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="langDialog">
+    <form method="dialog">
+      <h2>MiniC in one screen</h2>
+      <pre>#include &lt;stdio.h&gt;      // C libraries go at the top
+#include &lt;math.h&gt;
+
+// types: int  float  string  bool  char   (void for functions)
+int age = 20;
+float price = 9.5;
+string name = "Ali";       // text: double quotes
+char grade = 'A';          // one character: single quotes
+bool ok = true;
+
+// arrays (one dimension, index starts at 0)
+int marks[5] = {70, 85, 90, 65, 88};
+int days[] = {1, 2, 3};    // size from the list
+marks[0] = 75;
+
+// functions live at the top level; array params use []
+int sum(int a[], int n) {
+    int s = 0;
+    for (int i = 0; i &lt; n; i++) { s += a[i]; }
+    return s;
+}
+
+if (age &gt;= 18 &amp;&amp; ok) { print("adult"); } else { print("minor"); }
+while (age &lt; 25) { age++; }
+
+// always available: print(x)  len(s or array)  str(x)
+print(name + " is " + str(age));
+printf("avg %.2f, grade %c\n", sum(marks, 5) / 5.0, grade);</pre>
+      <table class="tokens libs">
+        <tr><th>Header</th><th>Functions</th></tr>
+        <tr><td>&lt;stdio.h&gt;</td><td>printf  puts  putchar</td></tr>
+        <tr><td>&lt;math.h&gt;</td><td>sqrt  pow  fabs  floor  ceil  round  sin  cos  log</td></tr>
+        <tr><td>&lt;stdlib.h&gt;</td><td>abs  rand  srand  atoi  atof</td></tr>
+        <tr><td>&lt;string.h&gt;</td><td>strlen  strcmp</td></tr>
+        <tr><td>&lt;ctype.h&gt;</td><td>isdigit  isalpha  isupper  islower  isspace  toupper  tolower</td></tr>
+      </table>
+      <p class="muted small">printf placeholders: %d int · %f float (%.2f) · %s string · %c char · %% percent</p>
+      <button class="btn primary" value="close">Got it</button>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

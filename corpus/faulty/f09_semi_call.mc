@@ -1,0 +1,5 @@
+void f() {
+    print(1);
+}
+f()
+print(2);
